@@ -8,6 +8,14 @@
   var elBtn = document.getElementById('btn-lokasi');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
 
+  // Maskot dinosaurus: aksesori dan celotehan per cuaca.
+  var DINO = {
+    cerah:   { aksesori: '🕶️', kata: 'Raawr! Panas-panas gini, yang dingin-dingin enak nih.' },
+    berawan: { aksesori: '☁️', kata: 'Adem ya. Waktunya ngopi santai sambil lihat langit.' },
+    hujan:   { aksesori: '☂️', kata: 'Hujan! Aku nggak mau basah. Yuk cari yang hangat-hangat.' },
+    badai:   { aksesori: '⚡', kata: 'Gluduk! Mending diam di dalam sambil makan yang hangat.' }
+  };
+
   function rupiah(n) { return 'Rp' + n.toLocaleString('id-ID'); }
 
   function el(tag, cls, text) {
@@ -51,6 +59,8 @@
       c.setAttribute('aria-pressed', String(aktif));
     });
     elStatus.textContent = sumber;
+    document.getElementById('dino-aksesori').textContent = DINO[cuaca].aksesori;
+    document.getElementById('dino-bicara').textContent = DINO[cuaca].kata;
     tampilkan(cuaca, suhu);
   }
 

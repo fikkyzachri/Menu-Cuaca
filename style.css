@@ -36,3 +36,11 @@ h2 { font-size: 1.1rem; margin: 28px 0 12px; }
   .card { grid-template-columns: auto auto 1fr; }
   .price { grid-column: 3; }
 }
+
+.maskot { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.dino { position: relative; font-size: 3.2rem; line-height: 1; animation: goyang 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.aksesori { position: absolute; top: -.45em; right: -.2em; font-size: .55em; }
+.bubble { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px;
+  padding: 8px 14px; font-size: .95rem; }
+@keyframes goyang { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .dino { animation: none; } }
